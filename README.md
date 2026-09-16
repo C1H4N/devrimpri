@@ -1,50 +1,50 @@
-# DevrimBot
+# DevrimBot (Arşiv)
 
-Bu proje, 2020-2021 yıllarında geliştirilmiş, **Discord.js v12** ve dönemin popüler Node.js kütüphaneleriyle yazılmış bir Discord botudur. Ekonomi, eğlence, moderasyon, seviye, NSFW ve daha birçok özelliği destekler.
+> [!WARNING]
+> **Bu depo arşivlenmiştir ve artık geliştirilmemektedir.**
+> Kod, 2021 yılındaki haliyle referans amacıyla korunmaktadır. Botun modern sürümü ayrı bir depoda sıfırdan geliştirilecektir.
 
-> **UYARI:**
-> - Proje **güncel değildir** ve modern Discord API/dependenciler ile uyumlu olmayabilir.
-> - Kodlar eğitim/örnek amaçlı paylaşılmıştır. Kendi sunucunuzda kullanmadan önce güncellemeler ve güvenlik kontrolleri yapmanız önerilir.
-> - Discord.js v12 ve Node.js 12.x ile uyumludur. Daha yeni sürümlerde çalışmayabilir.
+Bu proje, 2020-2021 yıllarında **Discord.js v12** ve dönemin popüler Node.js kütüphaneleriyle yazılmış bir Discord botudur. Ekonomi, eğlence, moderasyon, seviye, kayıt, NSFW ve daha birçok özelliği destekler.
+
+## Neden çalışmıyor?
+- **Discord.js v12** desteği sona erdi; kod v13+ ile kaldırılan API'lere (`hasPermission`, `APIMessage`, `message` eventi vb.) bağımlıdır.
+- **Node.js 12.x** hedeflenmiştir; bu sürümün desteği Nisan 2022'de sona erdi.
+- `best-tools@1.0.8` npm'den kaldırıldığı için `npm install` başarısız olur.
+- Kullanılan bazı dış servisler (monkedev, covid19.mathdro.id, deprem API'si) artık yanıt vermemektedir.
+- `npm audit` çok sayıda bilinen güvenlik açığı raporlar.
 
 ## Özellikler
-- Ekonomi sistemi
+- Ekonomi sistemi (banka, market, kasa, slot, düello)
 - Eğlence ve oyun komutları
-- Moderasyon araçları
-- Seviye sistemi
+- Moderasyon araçları (ban, kick, uyarı, mod-log, slowmode)
+- Seviye ve itibar sistemi
+- Kayıt sistemi
 - NSFW komutları
-- Otomatik rol, mod-log, DM log, küfür ve reklam engel sistemleri
+- Otomatik rol, otomatik tag, sayaç, giriş-çıkış, küfür/reklam/caps engel sistemleri
+- Yapay zeka sohbet kanalı
 
-## Kurulum
-1. **Depoyu klonlayın:**
-   ```bash
-   git clone https://github.com/kullanici/devrimpri.git
-   cd devrimpri
-   ```
-2. **Bağımlılıkları yükleyin:**
-   ```bash
-   npm install
-   ```
-3. **Bot tokenınızı ayarlayın:**
-   - Proje kök dizinine `.env` dosyası oluşturun ve içine şunu yazın:
-     ```env
-     token=YOUR_DISCORD_BOT_TOKEN
-     ```
-   - `.env` dosyasını asla public olarak paylaşmayın!
-4. **Botu başlatın:**
-   ```bash
-   npm start
-   ```
+## Proje yapısı
+```
+bot.js                Ana dosya: client, komut yükleyici ve event'ler
+ayarlar.json          Prefix ve bot sahibi ID'si
+komutlar/             122 komut dosyası (dosya öneki kategoriyi belirtir: m = moderasyon, p = ekonomi…)
+inlineReply.js        Discord.js v12 için yanıtlama (reply) yaması
+util/Util.js          Düello komutunun yardımcı fonksiyonları
+util/eventLoader.js   Kullanılmıyor
+events/               Kullanılmıyor
+```
 
-## Yapılandırma
-- `ayarlar.json` dosyasından prefix ve sahip ID'sini değiştirebilirsiniz.
-- Komutlar `komutlar/` klasöründe, eventler `events/` klasöründedir.
+## Orijinal kurulum (tarihsel)
+Aşağıdaki adımlar 2021'deki ortam içindir ve bugün doğrudan çalışmaz.
 
-## Katkı & Lisans
-MIT Lisansı ile lisanslanmıştır. Katkı yapmak serbesttir, ancak modern Discord API'si ile uyumluluk için kodun güncellenmesi gerekir.
+```bash
+git clone https://github.com/C1H4N/devrimpri.git
+cd devrimpri
+npm install
+token=DISCORD_BOT_TOKENINIZ npm start
+```
 
----
+Bot, token'ı `process.env.token` üzerinden okur (ilk olarak Glitch üzerinde barındırılıyordu). Token'ınızı asla depoya eklemeyin.
 
-**Not:**
-- Proje 4 yıl öncesine ait olduğu için, Discord.js ve diğer bağımlılıkların API değişiklikleri nedeniyle bazı komutlar veya özellikler çalışmayabilir.
-- Sorun yaşarsanız, bağımlılıkları eski sürümlerde tutmaya dikkat edin veya kodu güncelleyerek kullanın. 
+## Lisans
+[MIT](LICENSE)
