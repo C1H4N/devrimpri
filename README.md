@@ -4,7 +4,9 @@
 > **Bu depo arşivlenmiştir ve artık geliştirilmemektedir.**
 > Kod, 2021 yılındaki haliyle referans amacıyla korunmaktadır. Botun modern sürümü ayrı bir depoda sıfırdan geliştirilecektir.
 
-Bu proje, 2020-2021 yıllarında **Discord.js v12** ve dönemin popüler Node.js kütüphaneleriyle yazılmış bir Discord botudur. Ekonomi, eğlence, moderasyon, seviye, kayıt, NSFW ve daha birçok özelliği destekler.
+Bu proje, 2020-2021 yıllarında **Discord.js v12** ve dönemin popüler Node.js kütüphaneleriyle yazılmış bir Discord botudur. Ekonomi, eğlence, moderasyon, seviye, kayıt ve daha birçok özelliği destekler.
+
+Arşivlenirken uygunsuz içerikli NSFW komutları kaldırıldı ve küfür engeli listesi `bot.js` içinden [`veri/kufur-listesi.json`](veri/kufur-listesi.json) dosyasına taşındı.
 
 ## Neden çalışmıyor?
 - **Discord.js v12** desteği sona erdi; kod v13+ ile kaldırılan API'lere (`hasPermission`, `APIMessage`, `message` eventi vb.) bağımlıdır.
@@ -19,7 +21,6 @@ Bu proje, 2020-2021 yıllarında **Discord.js v12** ve dönemin popüler Node.js
 - Moderasyon araçları (ban, kick, uyarı, mod-log, slowmode)
 - Seviye ve itibar sistemi
 - Kayıt sistemi
-- NSFW komutları
 - Otomatik rol, otomatik tag, sayaç, giriş-çıkış, küfür/reklam/caps engel sistemleri
 - Yapay zeka sohbet kanalı
 
@@ -27,7 +28,8 @@ Bu proje, 2020-2021 yıllarında **Discord.js v12** ve dönemin popüler Node.js
 ```
 bot.js                Ana dosya: client, komut yükleyici ve event'ler
 ayarlar.json          Prefix ve bot sahibi ID'si
-komutlar/             122 komut dosyası (dosya öneki kategoriyi belirtir: m = moderasyon, p = ekonomi…)
+veri/                 Küfür engeli kelime listesi
+komutlar/             113 komut dosyası (dosya öneki kategoriyi belirtir: m = moderasyon, p = ekonomi…)
 inlineReply.js        Discord.js v12 için yanıtlama (reply) yaması
 util/Util.js          Düello komutunun yardımcı fonksiyonları
 util/eventLoader.js   Kullanılmıyor

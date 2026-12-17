@@ -32,8 +32,6 @@ const yardım = new Discord.MessageEmbed()
 **<a:ColorLoading:853605973918613514> .bot**
 **»** Bot komutlarını görüntülersiniz.
 
-**<a:devrimnsfw:812007964826796042> .nsfw**
-**»** NSFW komutlarını görüntülersiniz.
 \n<a:dkitap:811924649407021066> **Bağlantılar**\n**»** [**Sunucuna Ekle**](https://discord.com/oauth2/authorize?client_id=801130479201157192&scope=bot&permissions=8)\n**»** [**Destek Sunucusu**](https://discord.gg/ogrencininsesi)
 
 `)
